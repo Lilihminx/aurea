@@ -1,8 +1,18 @@
+import os
 from pathlib import Path
+
 from google.cloud import bigquery
 
-PROJECT = "firm-capsule-509413-m7"
-DATASET = "aurea_raw"
+
+def required_env(name: str) -> str:
+    value = os.getenv(name)
+    if not value:
+        raise RuntimeError(f"La variable d'environnement {name} est obligatoire")
+    return value
+
+
+PROJECT = required_env("AUREA_GCP_PROJECT")
+DATASET = os.getenv("AUREA_BQ_DATASET", "aurea_raw")
 client = bigquery.Client(project=PROJECT)
 
 # create the dataset folder if it doesn't exist in BigQuery
@@ -16,7 +26,7 @@ config = bigquery.LoadJobConfig(
     write_disposition="WRITE_TRUNCATE")
 
 
-path_data = Path("/Users/lili/Documents/Aurea_usecase/brazilian ecommerce Public")
+path_data = Path(required_env("AUREA_DATA_PATH")).expanduser()
 
 #print(path_data.exists(), path_data.is_dir())
 #print(list(path_data.iterdir()))
