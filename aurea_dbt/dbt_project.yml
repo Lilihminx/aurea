@@ -35,5 +35,10 @@ models:
       +materialized: view
     intermediate:
       +materialized: view
+    marts:
+      +materialized: table
 flags:
   require_generic_test_arguments_property: true
+vars:
+  date_debut: "2016-09-01"
+  date_fin: "2018-10-31"
